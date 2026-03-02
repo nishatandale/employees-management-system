@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Employee</title>
+
+<style>
+/* ===== RESET ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  display: flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 220px;
+  background: #2c3e50;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #fff;
+  text-align: center;
+}
+
+.sidebar a {
+  display: block;
+  color: #fff;
+  padding: 10px;
+  margin: 10px 0;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #1abc9c;
+}
+
+/* ===== CONTENT ===== */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.form-box {
+  background: #fff;
+  padding: 30px;
+  max-width: 450px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 10px;
+  background: #1abc9c;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.form-box button:hover {
+  background: #16a085;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>EMS</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="employees.html" class="active">Employees</a>
+    <a href="departments.html">Departments</a>
+    <a href="leaves.html">Leaves</a>
+    <a href="index.html">Logout</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="form-box">
+      <h2>Add Employee</h2>
+
+      <form onsubmit="addEmployee(event)">
+        <input type="text" id="id" placeholder="Employee ID" required>
+        <input type="text" id="name" placeholder="Employee Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="dept" placeholder="Department" required>
+        <input type="number" id="salary" placeholder="Salary" required>
+
+        <button type="submit">Add Employee</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function addEmployee(e) {
+  e.preventDefault();
+
+  let employee = {
+    id: document.getElementById("id").value,
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    dept: document.getElementById("dept").value,
+    salary: document.getElementById("salary").value
+  };
+
+  let employees = JSON.parse(localStorage.getItem("employees")) || [];
+  employees.push(employee);
+
+  localStorage.setItem("employees", JSON.stringify(employees));
+
+  alert("Employee Added Successfully!");
+  window.location.href = "employees.html";
+}
+</script>
+
+</body>
+</html>

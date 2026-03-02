@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EMS Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>EMS</h2>
+    <a class="active" href="dashboard.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="department.html">Departments</a>
+    <a href="index.html">Profile</a>
+    <a href="index.html">Logout</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <h2 class="title">Employee Overview</h2>
+
+    <!-- TOP CARDS -->
+    <div class="cards">
+      <div class="card blue">
+        <p>Total Employees</p>
+        <h3 id="totalEmp">0</h3>
+      </div>
+
+      <div class="card green">
+        <p>Total Departments</p>
+        <h3 id="totalDept">0</h3>
+      </div>
+
+      <div class="card red">
+        <p>Highest Salary</p>
+        <h3 id="highSalary">₹0</h3>
+      </div>
+    </div>
+
+    <!-- CHART SECTION -->
+    <div class="charts">
+
+      <!-- SALARY CIRCLE -->
+      <div class="chart-box small hover">
+        <h4>Total Salary</h4>
+        <div class="circle-wrap">
+          <canvas id="salaryChart"></canvas>
+          <div class="circle-text" id="salaryText">₹0</div>
+        </div>
+      </div>
+
+      <!-- GENDER -->
+      <div class="chart-box small hover">
+        <h4>Gender Ratio</h4>
+        <canvas id="genderChart"></canvas>
+      </div>
+
+      <!-- DEPARTMENT -->
+      <div class="chart-box hover">
+        <h4>Department Wise Employees</h4>
+        <canvas id="deptChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+/* ================= COUNTS ================= */
+document.getElementById("totalEmp").innerText = employees.length;
+
+let departments = [...new Set(employees.map(e => e.dept))];
+document.getElementById("totalDept").innerText = departments.length;
+
+let salaries = employees.map(e => Number(e.salary));
+let totalSalary = salaries.reduce((a, b) => a + b, 0);
+let highestSalary = salaries.length ? Math.max(...salaries) : 0;
+
+document.getElementById("highSalary").innerText =
+  "₹" + highestSalary.toLocaleString("en-IN");
+
+/* ================= SALARY CIRCLE ================= */
+document.getElementById("salaryText").innerText =
+  "₹" + totalSalary.toLocaleString("en-IN");
+
+new Chart(document.getElementById("salaryChart"), {
+  type: "doughnut",
+  data: {
+    datasets: [{
+      data: [100],               // full ring
+      backgroundColor: ["#2ecc71"],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    cutout: "75%",
+    plugins: {
+      legend: { display: false },
+      tooltip: { enabled: false }
+    }
+  }
+});
+
+/* ================= GENDER ================= */
+let male = employees.filter(e => e.gender === "Male").length;
+let female = employees.filter(e => e.gender === "Female").length;
+
+new Chart(document.getElementById("genderChart"), {
+  type: "doughnut",
+  data: {
+    labels: ["Male", "Female"],
+    datasets: [{
+      data: [male, female],
+      backgroundColor: ["#3498db", "#e84393"]
+    }]
+  },
+  options: {
+    cutout: "70%"
+  }
+});
+
+/* ================= DEPARTMENT ================= */
+let deptCount = {};
+employees.forEach(e => {
+  deptCount[e.dept] = (deptCount[e.dept] || 0) + 1;
+});
+
+new Chart(document.getElementById("deptChart"), {
+  type: "bar",
+  data: {
+    labels: Object.keys(deptCount),
+    datasets: [{
+      data: Object.values(deptCount),
+      backgroundColor: "#1abc9c"
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+
+</body>
+</html>

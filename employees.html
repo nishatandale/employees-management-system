@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employees</title>
+  <link rel="stylesheet" href="employee.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>EMS</h2>
+  <a href="dashboard.html">Dashboard</a>
+  <a class="active" href="employees.html">Employees</a>
+  <a href="department.html">Departments</a>
+   <a href="index.html">Profile</a>
+  <a href="index.html">Logout</a>
+</div>
+
+<div class="content">
+  <h2>Employees</h2>
+  <a href="addpage.html" class="btn">Add Employee</a>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>   <!-- ✅ Added -->
+      <th>Dept</th>
+      <th>Salary</th>
+      <th>Action</th>
+    </tr>
+    <tbody id="empTable"></tbody>
+  </table>
+</div>
+
+<script src="employee.js"></script>
+</body>
+</html>

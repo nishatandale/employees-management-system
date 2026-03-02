@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Employee</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: #2c3e50;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #fff;
+  text-align: center;
+}
+
+.sidebar a {
+  display: block;
+  color: #fff;
+  padding: 10px;
+  margin: 10px 0;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #1abc9c;
+}
+
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.form-box {
+  background: #fff;
+  padding: 30px;
+  max-width: 450px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-box h2 {
+  text-align: center;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 10px;
+  background: #1abc9c;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background: #16a085;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>EMS</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="employees.html" class="active">Employees</a>
+    <a href="departments.html">Departments</a>
+    <a href="index.html">Logout</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="form-box">
+      <h2>Edit Employee</h2>
+
+      <form onsubmit="updateEmployee(event)">
+        <input type="text" id="id" required>
+        <input type="text" id="name" required>
+        <input type="email" id="email" required>
+        <input type="text" id="dept" required>
+        <input type="number" id="salary" required>
+
+        <button type="submit">Update Employee</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let employees = JSON.parse(localStorage.getItem("employees")) || [];
+let params = new URLSearchParams(window.location.search);
+let index = params.get("index");
+
+/* Load employee data */
+document.getElementById("id").value = employees[index].id;
+document.getElementById("name").value = employees[index].name;
+document.getElementById("email").value = employees[index].email;
+document.getElementById("dept").value = employees[index].dept;
+document.getElementById("salary").value = employees[index].salary;
+
+/* Update employee */
+function updateEmployee(e) {
+  e.preventDefault();
+
+  employees[index] = {
+    id: document.getElementById("id").value,
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    dept: document.getElementById("dept").value,
+    salary: document.getElementById("salary").value
+  };
+
+  localStorage.setItem("employees", JSON.stringify(employees));
+
+  alert("Employee Updated Successfully!");
+  window.location.href = "employees.html";
+}
+</script>
+
+</body>
+</html>

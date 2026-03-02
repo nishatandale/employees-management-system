@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - EMS</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Login</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  
+  <p>Create an account? <a href="signup.html">Sign up</a></p>
+</div>
+
+<script>
+function login() {
+  let u = localStorage.getItem("username");
+  let p = localStorage.getItem("password");
+
+  if (username.value === u && password.value === p) {
+    window.location.href = "home.html";   // ✅ Home page
+  } else {
+    alert("Invalid Username or Password");
+  }
+}
+</script>
+
+</body>
+</html>

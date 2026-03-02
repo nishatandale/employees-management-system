@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  height:60px;
+  background:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+}
+
+.nav-links li{
+  margin-left:25px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#d1d5db;
+  font-size:14px;
+}
+
+.nav-links a:hover{
+  color:#fff;
+}
+
+.login-btn{
+  background:#2563eb;
+  padding:6px 14px;
+  border-radius:6px;
+  color:#fff !important;
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:60px;
+  background:linear-gradient(to right,#4b5563,#e5e7eb);
+}
+
+.hero-content{
+  width:50%;
+  color:#fff;
+}
+
+.hero-content h1{
+  font-size:36px;
+  margin-bottom:25px;
+}
+
+/* ===== BUTTONS UNDER EMS ===== */
+.hero-buttons{
+  display:flex;
+  gap:15px;
+}
+
+.btn{
+  padding:12px 28px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.primary{
+  background:#ff8a00;
+  color:#fff;
+}
+
+.primary:hover{
+  background:#e67600;
+  transform:translateY(-2px);
+}
+
+.outline{
+  border:2px solid #fff;
+  color:#fff;
+}
+
+.outline:hover{
+  background:#fff;
+  color:#000;
+}
+
+.hero-image img{
+  width:520px;      /* image thodi choti */
+  max-width:100%;
+  height:auto;
+  border-radius:10px;
+}
+
+/* ===== FOOTER (SMALL SIZE) ===== */
+.footer{
+  background:#111827;
+  color:#d1d5db;
+  padding:20px 0 8px;   /* 🔥 footer height reduced */
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+}
+
+.footer-box{
+  width:220px;
+  margin-bottom:10px;
+  font-size:13px;
+}
+
+.footer-box h3{
+  color:#fff;
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+.footer-box ul{
+  list-style:none;
+}
+
+.footer-box ul li{
+  margin:5px 0;
+}
+
+.footer-box ul li a{
+  color:#d1d5db;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.footer-bottom{
+  text-align:center;
+  border-top:1px solid #374151;
+  padding-top:6px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">EMS</div>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="employees.html">Employees</a></li>
+    <li><a href="department.html">Departments</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="index.html" class="login-btn">Logout</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+
+  <div class="hero-content">
+    <h1>Employee Management<br>System: Dashboard</h1>
+    <p class="ems-desc">
+    Employee Management System (EMS) helps organizations manage employee data,
+    departments, salaries and performance efficiently in one platform.
+  </p>
+
+
+    <!-- 🔥 BUTTONS UNDER EMS -->
+   
+  </div>
+
+  <div class="hero-image">
+    <img src="240_F_1646386766_u7k7VoanKQstg1CmOrHn6Pvrjbd4uNwf.jpg" alt="Employee">
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>Employee Management System</h3>
+      <p>Manage employees, departments and reports efficiently.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="employees.html">Employees</a></li>
+        <li><a href="department.html">Departments</a></li>
+        <li><a href="#">Reports</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: support@ems.com</p>
+      <p>Phone: +91 xxxxxxxxxx</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Employee Management System
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Departments</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #2c3e50;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #fff;
+  text-align: center;
+}
+
+.sidebar a {
+  display: block;
+  color: #fff;
+  padding: 10px;
+  margin: 10px 0;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #1abc9c;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+/* DEPARTMENT CARDS */
+.dept-cards, .emp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.count-circle {
+  width: 50px;
+  height: 50px;
+  margin: 10px auto;
+  border-radius: 50%;
+  background: #1abc9c;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.card:hover .count-circle {
+  background: #16a085;
+}
+
+.card p {
+  margin-top: 10px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>EMS</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="departments.html" class="active">Departments</a>
+    <a href="index.html">Profile</a>
+     <a href="index.html">Logout</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Departments</h2>
+
+    <!-- Department Cards -->
+    <div class="dept-cards">
+      <div class="card">
+        <h3>IT</h3>
+        <p>Software Development & Support</p>
+      </div>
+      <div class="card">
+        <h3>Marketing</h3>
+        <p>Advertising & Brand Promotion</p>
+      </div>
+      <div class="card">
+        <h3>Finance</h3>
+        <p>Accounts & Financial Management</p>
+      </div>
+      <div class="card">
+        <h3>HR</h3>
+        <p>Human Resource Management</p>
+      </div>
+    </div>
+
+    <h2>Employee Count by Department</h2>
+
+    <!-- Employee Count Cards -->
+    <div class="emp-cards">
+      <div class="card">
+        <h3>IT</h3>
+        <div class="count-circle" id="itCount">0</div>
+      </div>
+      <div class="card">
+        <h3>Marketing</h3>
+        <div class="count-circle" id="marketingCount">0</div>
+      </div>
+      <div class="card">
+        <h3>Finance</h3>
+        <div class="count-circle" id="financeCount">0</div>
+      </div>
+      <div class="card">
+        <h3>HR</h3>
+        <div class="count-circle" id="hrCount">0</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* LOAD EMPLOYEES */
+let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+/* COUNT EMPLOYEES PER DEPARTMENT */
+let counts = { IT:0, Marketing:0, Finance:0, HR:0 };
+employees.forEach(emp => {
+  if(counts.hasOwnProperty(emp.dept)) counts[emp.dept]++;
+});
+
+/* UPDATE UI */
+document.getElementById("itCount").innerText = counts.IT;
+document.getElementById("marketingCount").innerText = counts.Marketing;
+document.getElementById("financeCount").innerText = counts.Finance;
+document.getElementById("hrCount").innerText = counts.HR;
+</script>
+
+</body>
+</html>

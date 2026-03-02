@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile - EMS</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div class="profile-card">
+  <div class="header"></div>
+
+  <img src="" class="profile-img">
+
+  <h2 id="username"></h2>
+  <p id="email"></p>
+  <p id="company"></p>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+document.getElementById("username").innerText =
+  localStorage.getItem("username");
+
+document.getElementById("email").innerText =
+  localStorage.getItem("email");
+
+document.getElementById("company").innerText =
+  localStorage.getItem("company");
+
+function logout() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
